@@ -8,5 +8,4 @@ models:
 guidance: |
   penkesu/dims.py holds the display, the keyboard and every dimension two parts
   share. Change it first; the chassis, the screen case, the panel and the middle
-  hinge cover follow. validation/targets.json lists the parts compared with the
-  original files.
+  hinge cover follow.

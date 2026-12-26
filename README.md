@@ -42,18 +42,16 @@ against the back of another display.
 
 ## Parts
 
-| Printed part | Class | IoU with the original STL |
-|---|---|---|
-| Chassis | `Chassis` | 0.9996 |
-| Screen case | `ScreenCase` | 0.9929 |
-| Screen panel | `ScreenPanel` | 0.9926 |
-| Hinge cover, left | `SideHingeCover(length=39.4)` | 0.9980 |
-| Hinge cover, right | `SideHingeCover` | 0.9980 |
-| Hinge cover, middle | `MidHingeCover` | 0.9983 |
+| Printed part | Class |
+|---|---|
+| Chassis | `Chassis` |
+| Screen case | `ScreenCase` |
+| Screen panel | `ScreenPanel` |
+| Hinge cover, left | `SideHingeCover(length=39.4)` |
+| Hinge cover, right | `SideHingeCover` |
+| Hinge cover, middle | `MidHingeCover` |
 
-IoU is the shared volume of the two shapes divided by their combined volume; 1
-is a perfect match. The shapes were built from the STL files of commit
-`6f41aca`. `validation/targets.json` lists what is compared with what.
+The dimensions follow commit `6f41aca` of the original.
 
 Where the model is simpler than the original: the inside corners of the
 chassis' lower bay and the rounded rims of the hinge barrels.

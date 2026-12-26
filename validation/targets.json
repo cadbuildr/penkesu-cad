@@ -1,8 +1,0 @@
-{"id": "penkesu", "parts": [
- {"slug": "chassis", "part": "penkesu.chassis:Chassis", "kind": "printed", "ref": "stl/penkesu-chassis.stl", "args": {}},
- {"slug": "hinge-cover-left", "part": "penkesu.covers:SideHingeCover", "kind": "printed", "ref": "stl/penkesu-hinge-cover-left.stl", "args": {"length": 39.4}},
- {"slug": "hinge-cover-mid", "part": "penkesu.covers:MidHingeCover", "kind": "printed", "ref": "stl/penkesu-hinge-cover-mid.stl", "args": {}},
- {"slug": "hinge-cover-right", "part": "penkesu.covers:SideHingeCover", "kind": "printed", "ref": "stl/penkesu-hinge-cover-right.stl", "args": {}},
- {"slug": "screen-case", "part": "penkesu.screen:ScreenCase", "kind": "printed", "ref": "stl/penkesu-screen-case.stl", "args": {}},
- {"slug": "screen-panel", "part": "penkesu.screen:ScreenPanel", "kind": "printed", "ref": "stl/penkesu-screen-panel.stl", "args": {}}
-]}

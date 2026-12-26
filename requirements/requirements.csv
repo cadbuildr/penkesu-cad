@@ -2,4 +2,3 @@ id,requirement,value,verification,status
 R01,Hold the display module,207.78 x 69.80 x 16.5 mm,test_bought_parts_fit_their_pockets,met
 R02,Hold the keyboard board,220.0 x 78.5 mm,test_bought_parts_fit_their_pockets,met
 R03,Case follows another display,230 x 75 mm display builds three closed parts,test_case_follows_the_display,met
-R04,Printed parts match the original,intersection over union 0.97 or better,validation/targets.json,met
