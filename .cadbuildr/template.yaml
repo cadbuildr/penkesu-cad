@@ -1,0 +1,12 @@
+# Hub page of the project: the hardware-project template.
+models:
+  open: { title: Open, file: views/open.py, description: "Assembled, the lid at 60 degrees" }
+  closed: { title: Closed, file: views/closed.py, description: "The lid down on the keys" }
+  flat: { title: Open flat, file: views/flat.py, description: "Both halves in one plane, without the keys" }
+  wide_case: { title: Wider case, file: views/wide_case.py, description: "The tray that fits a 230 x 75 mm display" }
+
+guidance: |
+  penkesu/dims.py holds the display, the keyboard and every dimension two parts
+  share. Change it first; the chassis, the screen case, the panel and the middle
+  hinge cover follow. validation/targets.json lists the parts compared with the
+  original files.

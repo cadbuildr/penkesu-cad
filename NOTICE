@@ -1,0 +1,14 @@
+Penkesu Computer (CADbuildr edition)
+Copyright (c) 2026 CADbuildr
+
+The Penkesu Computer is designed by Penk Chen
+(https://github.com/penk/penkesu), Copyright (c) 2022 Penk Chen, MIT licence.
+Dimensions are measured from the STL and STEP files of commit
+6f41aca045205de2c44e62aad6f0885910db5539. No original file is bundled.
+
+This is an independent remake. It is not made or endorsed by Penk Chen.
+
+The keyboard board used by the Penkesu Computer is the Koda by larrbo
+(https://github.com/larrbo/odd-rocket), Creative Commons BY-NC-SA 4.0 according
+to the Penkesu README. Its circuit and layout files are not reproduced here:
+the model holds only its outline, hole and key positions.

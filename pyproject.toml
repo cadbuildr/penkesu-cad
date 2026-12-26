@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "penkesu"
+version = "0.1.0"
+description = "The Penkesu handheld computer in parametric Python CAD: a hinged case whose size follows its display and keyboard, with envelopes of the bought parts."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "cadbuildr-foundation>=0.4.2,<0.5.0",
+    "cadbuildr-stdlib>=0.6.2,<0.7",
+    "cadbuildr-electronics>=0.5.0,<0.8",
+    "numpy>=2.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "cadbuildr-castiron", "manifold3d", "scipy", "trimesh"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["penkesu"]
+
+[tool.cadbuildr.hub]
+description = "The Penkesu handheld computer: a hinged case whose size follows its display and keyboard."
+
+[tool.cadbuildr.project]
+template = "hardware-project"
+
+[tool.cadbuildr.project.site]
+dir = "site"
+
+# What the Hub page installs to run the 3D views.
+[tool.cadbuildr.dependencies]
+cadbuildr-foundation = ">=0.4.2,<0.5.0"
+cadbuildr-stdlib = ">=0.6.2"
+cadbuildr-electronics = ">=0.5.0"
+numpy = ">=2.0"
+
+[tool.pytest.ini_options]
+addopts = "--tb=short"
+testpaths = ["tests"]
+
+# The CADbuildr libraries come from the Hub's package index.
+[[tool.uv.index]]
+name = "cadbuildr-hub"
+url = "https://hub.cadbuildr.com/pypi/cadbuildr/simple/"
+
+[tool.uv.sources]
+cadbuildr-stdlib = { index = "cadbuildr-hub" }
+cadbuildr-electronics = { index = "cadbuildr-hub" }

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Penkesu Computer, as code</title>
+<meta name="description" content="The Penkesu handheld computer as parametric CAD code. Open the lid in 3D, look under the keys, and see the case follow another display.">
+<meta property="og:title" content="The Penkesu Computer, as code">
+<meta property="og:description" content="The Penkesu handheld computer as parametric CAD code. Open the lid in 3D, look under the keys, and see the case follow another display.">
+<meta property="og:image" content="https://cadbuildr--penkesu.cadbuildr.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e6b98a">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/landmark.css">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+<a class="skip" href="#record">Skip the 3D tour</a>
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="stage" tabindex="0" role="img" aria-label="3D model of the Penkesu Computer. Drag to turn it."></canvas>
+<div id="marks" aria-hidden="true"></div>
+<p class="wait" role="status">Loading the computer</p>
+<header class="bar"><a href="https://hub.cadbuildr.com/projects/cadbuildr/penkesu">CADbuildr</a><a href="#explore">Open it yourself</a></header>
+
+<main>
+<div class="story">
+  <section class="first" data-view='{"show":["chassis","middle","inside","board","caps","lid","panel","display"],"angle":62,"az":28,"el":22,"at":[0,0,3.2],"span":20,"wide":33,"ground":0.35,"sky":["#f7efd9","#e6b98a"],"ink":["#2b1a10"]}'>
+    <div class="say">
+      <h1>The Penkesu Computer</h1>
+      <p>A homebrew handheld with a 7.9 inch widescreen and a 48-key keyboard. Here its case is written as Python code. Scroll to open it up. Drag to turn it.</p>
+    </div>
+  </section>
+  <section data-view='{"show":["chassis","middle","inside","board","caps","lid","panel","display"],"angle":180,"az":-32,"el":20,"at":[0,-4.4,2.2],"span":15,"wide":31,"ground":0.4,"sky":["#e9efe2","#a9c0a2"],"ink":["#17251a"]}'>
+    <div class="say">
+      <h2>It folds shut</h2>
+      <p>The lid turns on two replacement hinges made for the Game Boy Advance SP. The display cable runs through the barrel between them.</p>
+      <p>The code turns the lid from flat to closed and measures what touches.</p>
+      <dl class="facts"><div><dt>thick when closed</dt><dd class="fig">50 mm</dd></div><div><dt>left between the keycaps and the screen frame</dt><dd class="fig">1.9 mm</dd></div></dl>
+    </div>
+  </section>
+  <section data-view='{"show":["chassis","middle","inside","board","caps","lid","panel","display"],"angle":70,"night":0.85,"az":12,"el":17,"at":[0,0,3.6],"span":17,"wide":32,"ground":0.5,"sky":["#3a2a22","#14100e"],"ink":["#f8ead6"],"tone":"dark"}'>
+    <div class="say">
+      <h2>Three times as wide as it is tall</h2>
+      <p>The screen has 1280 by 400 pixels. That is 80 columns of text with room to spare, and almost no height, so the whole computer can stay flat.</p>
+      <dl class="facts"><div><dt>mm, the lit area of the screen</dt><dd class="fig">191 × 60</dd></div><div><dt>keys, in four rows of twelve</dt><dd class="fig">48</dd></div></dl>
+    </div>
+  </section>
+  <section data-view='{"show":["chassis","middle","inside","lid","panel","display"],"angle":38,"az":-18,"el":52,"at":[0,-3.6,1.5],"span":17,"wide":31,"ground":0.35,"sky":["#e2ecee","#9dbcc2"],"ink":["#12262b"],"marks":[{"at":[-6.1,-5.8,0.7],"text":"Battery","side":"left"},{"at":[2.5,-7.3,0.7],"text":"Raspberry Pi"},{"at":[9.2,-2.8,0.8],"text":"Charger","side":"left"}]}'>
+    <div class="say">
+      <h2>Under the keys</h2>
+      <p>Lift the keyboard out and there is very little left: a flat battery, a Raspberry Pi and a small power board, all held with tape.</p>
+      <p>The charging port lines up with its opening in the side wall.</p>
+    </div>
+  </section>
+  <section data-view='{"show":["chassis","middle","inside","board","caps","lid","panel","display"],"angle":0,"apart":1,"az":24,"el":34,"at":[0,0,3.6],"span":24,"wide":33,"ground":0.15,"sky":["#f6e6dc","#dfa488"],"ink":["#33150a"]}'>
+    <div class="say">
+      <h2>Six printed parts</h2>
+      <p>Tray, screen case, screen panel and three hinge covers. Each one is compared with the original file: the volume the two share, divided by the volume they cover together. A perfect copy scores 1.</p>
+      <dl class="facts"><div><dt>best match, the tray</dt><dd class="fig">0.9996</dd></div><div><dt>lowest match, the screen panel</dt><dd class="fig">0.9926</dd></div></dl>
+    </div>
+  </section>
+  <section data-view='{"show":["w_chassis","inside","board","caps","w_lid","w_panel","w_display"],"angle":52,"az":-26,"el":26,"at":[0,0,3],"span":19,"wide":34,"ground":0.35,"sky":["#e8e6f4","#b0a9d6"],"ink":["#1e1a3a"]}'>
+    <div class="say">
+      <h2>Another screen? The case follows</h2>
+      <p>The display and the keyboard are the only sizes you type. This one has a display 22 mm wider. The pocket, the window, the walls, the hinge and the screw holes are worked out again, so the parts still fit each other.</p>
+      <dl class="facts"><div><dt>width of the case, original</dt><dd class="fig">226 mm</dd></div><div><dt>width with the wider display</dt><dd class="fig">248 mm</dd></div></dl>
+    </div>
+  </section>
+  <section id="explore" class="play" data-view='{"free":true,"show":["chassis","middle","inside","board","caps","lid","panel","display"],"angle":62,"az":28,"el":24,"at":[0,0,3.2],"span":22,"wide":27,"ground":0.35,"sky":["#f7efd9","#e6b98a"],"ink":["#2b1a10"]}'>
+    <div class="sheet">
+      <h2>Your turn</h2>
+      <p class="hint">Move the lid. Drag to turn the computer.</p>
+      <div class="slide" style="margin-top:.6rem"><div><label for="lid">Hinge angle</label><span id="lid-deg">62°</span></div><input id="lid" type="range" min="0" max="180" value="62"></div>
+      <div class="sizes" role="group" aria-label="Display"><button data-size="original" aria-pressed="true">7.9 inch display</button><button data-size="wide" aria-pressed="false">Wider display</button></div>
+      <fieldset class="checks"><legend class="sr">Parts</legend>
+        <label><input type="checkbox" data-layer="lid">Screen case</label>
+        <label><input type="checkbox" data-layer="panel">Screen panel</label>
+        <label><input type="checkbox" data-layer="display">Display</label>
+        <label><input type="checkbox" data-layer="caps">Keycaps</label>
+        <label><input type="checkbox" data-layer="board">Keyboard</label>
+        <label><input type="checkbox" data-layer="inside">Electronics</label>
+        <label><input type="checkbox" data-layer="chassis middle">Tray</label>
+      </fieldset>
+      <div class="btns"><button data-zoom="1.4" aria-label="Zoom in">Closer</button><button data-zoom=".72" aria-label="Zoom out">Further</button></div>
+    </div>
+  </section>
+</div>
+
+<div class="paper" id="record">
+  <section class="wrap two">
+    <div><h2>How close is it?</h2>
+      <p class="lead">Each printed part is measured against the original STL file, on the exact shapes. 1 would be a perfect copy. The small differences are inside corners of the tray and the rounded rims of the hinge barrels, which are simpler here.</p></div>
+    <div class="scroll" style="margin-top:0" tabindex="0" role="region" aria-label="Match of each printed part with the original"><table>
+      <thead><tr><th>Printed part</th><th class="n">Pieces</th><th class="n">Match</th></tr></thead>
+      <tbody>
+        <tr><th>Tray</th><td class="n">1</td><td class="n">0.9996</td></tr>
+        <tr><th>Hinge cover, middle</th><td class="n">1</td><td class="n">0.9983</td></tr>
+        <tr><th>Hinge covers, left and right</th><td class="n">2</td><td class="n">0.9980</td></tr>
+        <tr><th>Screen case</th><td class="n">1</td><td class="n">0.9929</td></tr>
+        <tr><th>Screen panel</th><td class="n">1</td><td class="n">0.9926</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section class="wrap two">
+    <div><h2>What to buy</h2>
+      <p class="lead">Penk Chen’s <a href="https://github.com/penk/penkesu">build guide</a> has the wiring and the software. Follow it to build one.</p>
+      <h3 style="margin-top:2.4rem">What is approximate</h3>
+      <ul class="list"><li>Switches, keycaps, hinges and the components on the boards have estimated heights.</li><li>The display cable, the keyboard controller, the diodes and the power switch are left out of the model.</li><li>The wider case is an example size. It has not been printed.</li></ul></div>
+    <div class="scroll" style="margin-top:0" tabindex="0" role="region" aria-label="Parts to buy"><table>
+      <thead><tr><th>Part</th><th class="n">Quantity</th></tr></thead>
+      <tbody>
+        <tr><th>Waveshare 7.9 inch HDMI display</th><td class="n">1</td></tr>
+        <tr><th>Raspberry Pi Zero 2 W</th><td class="n">1</td></tr>
+        <tr><th>Adafruit PowerBoost 1000C</th><td class="n">1</td></tr>
+        <tr><th>Li-Po battery 606090, 3.7 V</th><td class="n">1</td></tr>
+        <tr><th>Game Boy Advance SP replacement hinge</th><td class="n">2</td></tr>
+        <tr><th>Koda 4 × 12 keyboard board</th><td class="n">1</td></tr>
+        <tr><th>Kailh Choc v1 switch, with MBK keycap</th><td class="n">48</td></tr>
+        <tr><th>Diode 1N4148</th><td class="n">48</td></tr>
+        <tr><th>Pro Micro, 5 V</th><td class="n">1</td></tr>
+        <tr><th>Adafruit HDMI adapters and 20 cm ribbon cable</th><td class="n">3</td></tr>
+        <tr><th>Power switch</th><td class="n">1</td></tr>
+        <tr><th>M2 × 6 screw, with heat-set insert</th><td class="n">6</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section class="wrap two">
+    <div><h2>It is all code</h2>
+      <p class="lead">Give it a hinge angle, or the size of another display. Check the back of a new display against its pads before you print.</p></div>
+    <div>
+<pre style="margin-top:0" tabindex="0"><code><b>from</b> cadbuildr.foundation <b>import</b> show
+<b>from</b> penkesu <b>import</b> CLOSED, Case, Display, Penkesu
+
+show(Penkesu(60))      <i># hinge angle: 0 is flat</i>
+show(Penkesu(CLOSED))
+
+<i># another display: outline and lit area, in mm</i>
+wide = Case(display=Display(width=230, height=75,
+                            active_width=213, active_height=60.4))
+show(Penkesu(60, case=wide))</code></pre></div>
+  </section>
+
+  <div class="end"><section class="wrap">
+    <h2>Designed by Penk Chen</h2>
+    <p class="lead">The Penkesu Computer is the work of Penk Chen, who shares <a href="https://github.com/penk/penkesu">the original files and build guide</a> under the MIT licence. This is an independent remake, under the same licence.</p>
+    <div class="btns"><a class="btn main" href="https://hub.cadbuildr.com/projects/cadbuildr/penkesu">Open on CADbuildr Hub</a><a class="btn" href="https://github.com/cadbuildr/penkesu-cad">Code on GitHub</a><a class="btn" href="#explore">Back to the computer</a></div>
+    <footer class="foot"><span>Built with CADbuildr. Not made or endorsed by Penk Chen or the makers of the parts.</span><a href="https://cadbuildr.com">cadbuildr.com</a></footer>
+  </section></div>
+</div>
+</main>
+
+<script id="model" type="application/json">{"layers":{"chassis":{"src":"assets/models/chassis.glb"},"middle":{"src":"assets/models/middle.glb"},"inside":{"src":"assets/models/inside.glb"},"board":{"src":"assets/models/board.glb"},"caps":{"src":"assets/models/caps.glb"},"lid":{"src":"assets/models/lid.glb"},"panel":{"src":"assets/models/panel.glb"},"display":{"src":"assets/models/display.glb"},"w_chassis":{"src":"assets/models/w_chassis.glb"},"w_lid":{"src":"assets/models/w_lid.glb"},"w_panel":{"src":"assets/models/w_panel.glb"},"w_display":{"src":"assets/models/w_display.glb"}},"materials":{"#c9c2b4":{"color":"#d8cfba","roughness":0.7},"#1d1d1f":{"color":"#3b3a38","roughness":0.6},"#101114":{"color":"#16191c","roughness":0.25,"lit":"#ffb050","share":1,"room":[90,90,90]},"#2a2b2e":{"color":"#45464a"},"#17181a":{"color":"#33353a"},"#e9e6de":{"color":"#f4efe2"},"#c8ccd0":{"metalness":0.4,"roughness":0.45},"#9ea4ab":{"metalness":0.6,"roughness":0.35},"#4b4e53":{"metalness":0.4,"roughness":0.45}},"ground":{"z":-0.3,"r":26,"color":"#2b1a10"},"mid":[0,0,3],"reach":22,"shadowReach":17,"sun":[-38,48],"exposure":1.05,"fov":26}</script>
+<script type="module" src="assets/landmark.js"></script>
+<script type="module" src="assets/lid.js"></script>
+</body>
+</html>
