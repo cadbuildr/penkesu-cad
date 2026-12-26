@@ -12,7 +12,7 @@ requires-python = ">=3.10"
 dependencies = [
     "cadbuildr-foundation>=0.4.2,<0.5.0",
     "cadbuildr-stdlib>=0.6.2,<0.7",
-    "cadbuildr-electronics>=0.7.0,<0.8",
+    "cadbuildr-electronics>=0.7.1,<0.8",
     "cadbuildr-vendor-adafruit>=0.4.0,<0.5",
     "cadbuildr-vendor-raspberrypi>=0.2.0,<0.3",
     "cadbuildr-vendor-sparkfun>=0.2.0,<0.3",
@@ -39,7 +39,7 @@ dir = "site"
 [tool.cadbuildr.dependencies]
 cadbuildr-foundation = ">=0.4.2,<0.5.0"
 cadbuildr-stdlib = ">=0.6.2"
-cadbuildr-electronics = ">=0.7.0"
+cadbuildr-electronics = ">=0.7.1"
 cadbuildr-vendor-adafruit = ">=0.4.0"
 cadbuildr-vendor-raspberrypi = ">=0.2.0"
 cadbuildr-vendor-sparkfun = ">=0.2.0"
