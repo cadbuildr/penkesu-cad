@@ -18,14 +18,11 @@ SIZES = [
     (p.SideHingeCover, {"length": 39.4}, (39.4, 12.0, 6.2)),
     (p.MidHingeCover, {}, (41.6, 19.0, 12.0)),
     (p.Battery, {}, (90.0, 60.0, 6.0)),
-    (p.DisplayModule, {}, (207.78, 69.8, 16.5)),
+    (p.DisplayEnvelope, {}, (207.78, 69.8, 16.5)),
     (p.KeyboardBoard, {}, (220.0, 78.5, 1.6)),
     (p.ChocSwitch, {}, (15.0, 15.0, 8.0)),
     (p.Keycap, {}, (17.5, 16.5, 3.5)),
     (p.HingeCartridge, {}, (19.7, 5.8, 5.8)),
-    (p.PowerBoost, {}, (36.07, 22.86, 6.6)),
-    (p.ProMicro, {}, (33.02, 17.78, 4.3)),
-    (p.PiZero2W, {}, (65.0, 30.0, 5.9)),
 ]
 
 

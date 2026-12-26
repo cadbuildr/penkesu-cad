@@ -14,17 +14,18 @@ from cadbuildr.foundation import (
     RigidJoint,
     show,
 )
+from cadbuildr.stdlib.fasteners.inserts.heat_set_insert_part import HeatSetInsert
 from cadbuildr.stdlib.fasteners.screws_and_bolts.pan_head_screws_part import PanHeadScrew
 
 from .bought import (
     Battery,
     ChocSwitch,
-    DisplayModule,
     HingeCartridge,
     KeyboardBoard,
     Keycap,
     PiZero2W,
     PowerBoost,
+    display_module,
 )
 from .chassis import Chassis
 from .covers import MidHingeCover, SideHingeCover
@@ -35,6 +36,7 @@ from .screen import ScreenCase, ScreenPanel
 FLAT, OPEN, CLOSED = 0.0, 60.0, 180.0
 SCREW_L = 6
 LEFT_COVER_L = 39.4
+TAPE = 0.5  # under the computer: the legs of its HDMI socket stick out below, estimated
 
 
 class Penkesu(Assembly):
@@ -61,10 +63,13 @@ class Penkesu(Assembly):
         chassis.name.value = "chassis"
         self.add_component(chassis)
         self._put("battery", Battery(), chassis.anchor("battery"), "bottom")
-        self._put("computer", PiZero2W(), chassis.anchor("computer"), "bottom")
-        # charging port towards the opening in the right wall
-        turned = chassis.anchor("power_board").rotated(math.pi, name="power_board_turned")
-        self._put("power_board", PowerBoost(), turned, "bottom")
+        # sockets of the computer towards the hinge, the charging port towards the
+        # opening in the right wall
+        self.computer, self.power_board = PiZero2W(), PowerBoost()
+        for name, part, lift in (("computer", self.computer, TAPE),
+                                 ("power_board", self.power_board, 0.0)):  # fmt: skip
+            seat = chassis.anchor(name).offset([0.0, 0.0, lift], name=f"{name}_tape")
+            self._put(name, part, seat.rotated(math.pi, name=f"{name}_turned"), "bottom")
         cover = self._put("mid_cover", MidHingeCover(self.case),
                           chassis.anchor("mid_cover_seat"), "seat", flip=False)  # fmt: skip
         self._screws("cover_screw", cover, len(self.case.cover_screws))
@@ -94,8 +99,11 @@ class Penkesu(Assembly):
         self.add_joint(self.hinge)
         panel = self._put("screen_panel", ScreenPanel(self.case), screen.anchor("origin"),
                           "origin", flip=False)  # fmt: skip
-        self._put("display", DisplayModule(self.case.display), panel.anchor("display"), "face")
+        self._put("display", display_module(self.case.display), panel.anchor("display"), "glass")
         self._screws("panel_screw", panel, len(self.case.screen_screws))
+        for i in range(len(self.case.screen_screws)):
+            self._put(f"insert_{i}", HeatSetInsert(SCREW_SIZE), screen.anchor(f"insert_{i}"),
+                      "seat", flip=False)  # fmt: skip
         for side, length in (("left", LEFT_COVER_L), ("right", self.case.side_cover_length)):
             self._put(f"side_cover_{side}", SideHingeCover(length),
                       screen.anchor(f"cover_{side}"), "seat")  # fmt: skip

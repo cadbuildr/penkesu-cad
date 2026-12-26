@@ -2,8 +2,8 @@
 
 Parametric Python CAD of the **Penkesu Computer**, the retro handheld with a
 7.9 inch widescreen and a 48-key keyboard designed by
-[Penk Chen](https://github.com/penk/penkesu). Six printed parts, and simple
-models of the bought ones. The size of the case follows the display and the
+[Penk Chen](https://github.com/penk/penkesu). Six printed parts, around the
+makers' display and boards. The size of the case follows the display and the
 keyboard you give it.
 
 ![The assembled computer, open](preview.png)
@@ -56,8 +56,18 @@ The dimensions follow commit `6f41aca` of the original.
 Where the model is simpler than the original: the inside corners of the
 chassis' lower bay and the rounded rims of the hinge barrels.
 
-Bought parts are in `penkesu/bought.py`. Raspberry Pi, PowerBoost and Pro Micro
-use the module model of `cadbuildr-electronics`; the others are envelopes.
+The bought parts come from CADbuildr vendor libraries where one exists:
+
+| Bought part | Class | Library |
+|---|---|---|
+| Waveshare 7.9inch HDMI LCD | `HDMILCD79` | `cadbuildr-vendor-waveshare` |
+| Raspberry Pi Zero 2 W | `RaspberryPiZero2W` | `cadbuildr-vendor-raspberrypi` |
+| Adafruit PowerBoost 1000C | `PowerBoostBoard` | `cadbuildr-vendor-adafruit` |
+| Pro Micro | `ProMicro` | `cadbuildr-vendor-sparkfun` |
+| Screws and heat-set inserts | `PanHeadScrew`, `HeatSetInsert` | `cadbuildr-stdlib` |
+
+Battery, hinges, keyboard board, switches and keycaps are simple shapes in
+`penkesu/bought.py`.
 [bom/bom.csv](bom/bom.csv) says which sizes are published and which are
 estimated. [docs/assembly.md](docs/assembly.md) lists how the parts are mated,
 what is left out of the assembly and what was checked on it.

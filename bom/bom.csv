@@ -5,19 +5,19 @@ find_number,part_number,description,quantity,unit,make,material,notes
 4,PNK-104,Side hinge cover left 39.4 mm,1,ea,make,printed plastic,SideHingeCover(length=39.4)
 5,PNK-105,Side hinge cover right 39.6 mm,1,ea,make,printed plastic,SideHingeCover()
 6,PNK-106,Middle hinge cover,1,ea,make,printed plastic,MidHingeCover
-7,,Waveshare 7.9inch HDMI LCD,1,ea,buy,,https://www.waveshare.com/7.9inch-hdmi-lcd.htm (outline and lit area published; board outline read from the picture; HDMI block estimated)
-8,,Raspberry Pi Zero 2 W,1,ea,buy,,from cadbuildr-electronics
-9,2465,Adafruit PowerBoost 1000C,1,ea,buy,,outline and holes from the board file; component height estimated
-10,,Li-Po battery 606090 3.7 V,1,ea,buy,,6 x 60 x 90 mm by its name
-11,,Game Boy Advance SP replacement hinge,2,ea,buy,,no published size: follows the bores; body length estimated
-12,,Koda keyboard board 4 x 12,1,ea,buy,,outline 220 x 78.5 mm; hole and key positions from the board files; thickness 1.6 mm estimated
-13,,Kailh Choc v1 switch,48,ea,buy,,15 x 15 mm; heights estimated
-14,,MBK Choc low profile keycap,48,ea,buy,,17.5 x 16.5 mm; height estimated
-15,,Pro Micro 5V/16MHz,1,ea,buy,,1.30 x 0.70 in; component height estimated
+7,,Waveshare 7.9inch HDMI LCD,1,ea,buy,,HDMILCD79 from cadbuildr-vendor-waveshare; outline and lit area and depths published; board outline and sockets read from the maker's picture
+8,,Raspberry Pi Zero 2 W,1,ea,buy,,RaspberryPiZero2W(header=False) from cadbuildr-vendor-raspberrypi; no pin header: it would not fit under the keyboard
+9,2465,Adafruit PowerBoost 1000C,1,ea,buy,,PowerBoostBoard from cadbuildr-vendor-adafruit; outline and holes and components from the board file; no output connector fitted
+10,,Li-Po battery 606090 3.7 V,1,ea,buy,,Battery (envelope); 6 x 60 x 90 mm by its name
+11,,Game Boy Advance SP replacement hinge,2,ea,buy,,HingeCartridge (envelope); no published size: follows the bores; body length estimated
+12,,Koda keyboard board 4 x 12,1,ea,buy,,KeyboardBoard; outline 220 x 78.5 mm; hole and key positions from the board files; thickness 1.6 mm estimated
+13,,Kailh Choc v1 switch,48,ea,buy,,ChocSwitch (envelope); 15 x 15 mm; heights estimated
+14,,MBK Choc low profile keycap,48,ea,buy,,Keycap (envelope); 17.5 x 16.5 mm; height estimated
+15,,Pro Micro 5V/16MHz,1,ea,buy,,ProMicro from cadbuildr-vendor-sparkfun; not in the assembly: see docs/assembly.md
 16,,Diode 1N4148,48,ea,buy,,not modelled
 17,3550,Adafruit DIY HDMI right angle adapter,1,ea,buy,,not modelled
 18,3552,Adafruit DIY HDMI mini adapter,1,ea,buy,,not modelled
 19,3561,Adafruit DIY HDMI ribbon cable 20 cm,1,ea,buy,,not modelled
 20,,Screw M2 x 6,6,ea,buy,steel,PanHeadScrew from cadbuildr-stdlib; 8 with the keyboard screwed down
-21,,Heat-set insert M2,6,ea,buy,brass,HeatSetInsert from cadbuildr-stdlib; the original asks for 6 mm long ones; 8 with the keyboard screwed down
+21,,Heat-set insert M2,6,ea,buy,brass,HeatSetInsert from cadbuildr-stdlib; 4 in the assembly; the original asks for 6 mm long ones; 8 with the keyboard screwed down
 22,,Power switch,1,ea,buy,,in the wiring table of the original but not in its parts list; not modelled

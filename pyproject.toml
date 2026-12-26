@@ -5,14 +5,18 @@ build-backend = "hatchling.build"
 [project]
 name = "penkesu"
 version = "0.1.0"
-description = "The Penkesu handheld computer in parametric Python CAD: a hinged case whose size follows its display and keyboard, with envelopes of the bought parts."
+description = "The Penkesu handheld computer in parametric Python CAD: a hinged case whose size follows its display and keyboard, with the makers' display and boards in it."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = [
     "cadbuildr-foundation>=0.4.2,<0.5.0",
     "cadbuildr-stdlib>=0.6.2,<0.7",
-    "cadbuildr-electronics>=0.5.0,<0.8",
+    "cadbuildr-electronics>=0.7.0,<0.8",
+    "cadbuildr-vendor-adafruit>=0.4.0,<0.5",
+    "cadbuildr-vendor-raspberrypi>=0.2.0,<0.3",
+    "cadbuildr-vendor-sparkfun>=0.2.0,<0.3",
+    "cadbuildr-vendor-waveshare>=0.2.0,<0.3",
     "numpy>=2.0",
 ]
 
@@ -35,7 +39,11 @@ dir = "site"
 [tool.cadbuildr.dependencies]
 cadbuildr-foundation = ">=0.4.2,<0.5.0"
 cadbuildr-stdlib = ">=0.6.2"
-cadbuildr-electronics = ">=0.5.0"
+cadbuildr-electronics = ">=0.7.0"
+cadbuildr-vendor-adafruit = ">=0.4.0"
+cadbuildr-vendor-raspberrypi = ">=0.2.0"
+cadbuildr-vendor-sparkfun = ">=0.2.0"
+cadbuildr-vendor-waveshare = ">=0.2.0"
 numpy = ">=2.0"
 
 [tool.pytest.ini_options]
@@ -50,3 +58,7 @@ url = "https://hub.cadbuildr.com/pypi/cadbuildr/simple/"
 [tool.uv.sources]
 cadbuildr-stdlib = { index = "cadbuildr-hub" }
 cadbuildr-electronics = { index = "cadbuildr-hub" }
+cadbuildr-vendor-adafruit = { index = "cadbuildr-hub" }
+cadbuildr-vendor-raspberrypi = { index = "cadbuildr-hub" }
+cadbuildr-vendor-sparkfun = { index = "cadbuildr-hub" }
+cadbuildr-vendor-waveshare = { index = "cadbuildr-hub" }
