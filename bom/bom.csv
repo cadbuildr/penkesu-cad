@@ -15,13 +15,16 @@ find_number,part_number,description,quantity,unit,make,material,notes
 14,,MBK Choc low profile keycap,48,ea,buy,,Keycap (envelope); 17.5 x 16.5 mm; height estimated
 15,,Pro Micro 5V/16MHz,1,ea,buy,,ProMicro from cadbuildr-vendor-sparkfun; not in the assembly: see docs/assembly.md
 16,,Diode 1N4148,48,ea,buy,,not modelled
-17,3550,Adafruit DIY HDMI right angle adapter,1,ea,buy,,not modelled
-18,3552,Adafruit DIY HDMI mini adapter,1,ea,buy,,not modelled
-19,3561,Adafruit DIY HDMI ribbon cable 20 cm,1,ea,buy,,not modelled
+17,3550,Adafruit DIY HDMI right angle adapter,1,ea,buy,,HDMIFlexAdapter from cadbuildr-vendor-adafruit; size published; layout read from the maker's picture; in the display
+18,3552,Adafruit DIY HDMI mini adapter,1,ea,buy,,HDMIFlexAdapter from cadbuildr-vendor-adafruit; size published; layout read from the maker's picture; in the Raspberry Pi
+19,3561,Adafruit DIY HDMI ribbon cable 20 cm,1,ea,buy,,cable RIBBON; length and width published; thickness estimated
 20,,Screw M2 x 6,6,ea,buy,steel,PanHeadScrew from cadbuildr-stdlib; 4 hold the screen panel and 2 the middle hinge cover; size from the original
 21,,Heat-set insert M2,6,ea,buy,brass,HeatSetInsert from cadbuildr-stdlib; 3 mm long and 3.6 mm wide; the original asks for 6 mm long ones; one for each screw
-22,,Power switch,1,ea,buy,,in the wiring table of the original but not in its parts list; not modelled
+22,SS-12D1305-G 2,"Slide switch, 9 x 3.6 mm frame",1,ea,buy,,FrameSlideSwitch from cadbuildr-electronics; chosen here to fit the 9 x 4 mm opening: the original names no part; 0.3 A switches only the enable pin
 23,,Screw M2 x 6 for the keyboard board,2,ea,buy,steel,PanHeadScrew from cadbuildr-stdlib; optional: only with Case(holes=FITTED)
 24,,Heat-set insert M2 for the keyboard board,2,ea,buy,brass,HeatSetInsert from cadbuildr-stdlib; optional: only with Case(holes=FITTED)
 25,,Double-sided tape,1,ea,buy,,holds battery and Raspberry Pi and power board; chosen here: the original names no fixing; 0.5 mm thick under the Raspberry Pi (estimated)
 26,,Epoxy glue,1,ea,buy,,holds the two hinges in the tray as in the original; also the two side hinge covers (chosen here)
+27,USB-MICRO-B-PLUG-SOLDER,Micro-USB plug to solder,2,ea,buy,,on the power wires of the display and the Raspberry Pi; size estimated; chosen here
+28,UL1007-28AWG-2C,"Two-wire cable, 28 AWG",460,mm,buy,,cables DISPLAY-POWER 280 and COMPUTER-POWER 115 and SWITCH 65; cut lengths of the model; size chosen here
+29,UL1007-26AWG-2C,"Two-wire cable, 26 AWG",170,mm,buy,,cable BATTERY; cut length of the model; size chosen here

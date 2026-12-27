@@ -23,13 +23,19 @@ COVER_INSERT_BITE = 8.0
 
 
 def open_mates(computer):
-    """What the mate check reports."""
-    return [i for i in computer.check(recursive=False) if i["severity"] != "info"]
+    """What the mate check reports. The cables are drawn between their ports, so
+    they are the one component without a mate."""
+    issues = [i for i in computer.check(recursive=False) if i["severity"] != "info"]
+    return [i for i in issues if (i["code"], i["components"]) != ("coordinates", ["cables"])]
 
 
 def owners(assembly):
     """For every body, in mesh order, the part or board of the computer it belongs to."""
     for child in reversed(assembly.components):
+        if child.name.value == "cables":  # one body for the cable, one for each plug
+            for run in reversed(child.components):
+                yield from ["cable " + run.name.value.split(", ")[-1]] * len(run.components)
+            continue
         nested = list(owners(child)) if hasattr(child, "components") else [None]
         yield from [child.name.value] * len(nested)
 
@@ -44,7 +50,7 @@ def solids(computer):
     for name, d in zip(names, meshes):
         solid = np.reshape(d["vertices"], (-1, 3)), np.reshape(d["triangles"], (-1, 3))
         found.setdefault(name, []).append(solid)
-        assert name in BOARDS or name == d["name"]
+        assert name in BOARDS or name.startswith("cable ") or name == d["name"]
     return found
 
 
@@ -53,7 +59,7 @@ def bodies(angle, keys=True, holes=p.DEFAULT.holes):
     return solids(p.Penkesu(angle, p.Case(holes=holes), keys))
 
 
-BOARDS = ("computer", "power_board", "display")
+BOARDS = ("computer", "power_board", "display", "hdmi_adapter_lid", "hdmi_adapter_computer")
 
 
 def box(part):

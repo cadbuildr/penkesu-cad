@@ -44,6 +44,9 @@ there: the pockets for the screw heads are too narrow for a standard M2 screw,
 the insert holes under the middle hinge cover are too shallow, and the two front
 holes in the tray miss the keyboard board's holes. `FITTED` corrects all three.
 
+`Penkesu(cables=False)` leaves the wiring out. The connections are those of the
+original guide. The routes, the wire sizes and the switch are chosen here.
+
 The hinge side keeps its size when the case grows. The pads and the plug relief
 behind the display follow the 7.9 inch module's driver board: check them
 against the back of another display.
@@ -71,6 +74,8 @@ The bought parts come from CADbuildr vendor libraries where one exists:
 | Waveshare 7.9inch HDMI LCD | `HDMILCD79` | `cadbuildr-vendor-waveshare` |
 | Raspberry Pi Zero 2 W | `RaspberryPiZero2W` | `cadbuildr-vendor-raspberrypi` |
 | Adafruit PowerBoost 1000C | `PowerBoostBoard` | `cadbuildr-vendor-adafruit` |
+| Adafruit HDMI adapters 3550 and 3552, ribbon cable 3561 | `HDMIFlexAdapter`, `flex_cable()` | `cadbuildr-vendor-adafruit` |
+| Slide switch, wires, micro-USB plugs | `FrameSlideSwitch`, `Harness` | `cadbuildr-electronics` |
 | Pro Micro | `ProMicro` | `cadbuildr-vendor-sparkfun` |
 | Screws (6, or 8) and heat-set inserts (6, or 8), M2 | `PanHeadScrew`, `HeatSetInsert` | `cadbuildr-stdlib` |
 

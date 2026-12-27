@@ -8,6 +8,7 @@ there are any. Sizes with no published source are marked *estimated*.
 
 from __future__ import annotations
 
+from cadbuildr.electronics.interfaces import ConnectorPort
 from cadbuildr.foundation import Part, make_anchor, show
 from cadbuildr.foundation.interfaces import PivotPin, ShaftEnd
 from cadbuildr.vendors.adafruit import PowerBoostBoard
@@ -43,6 +44,11 @@ class Battery(Part):
         box(self, -length / 2, length / 2, -width / 2, width / 2, 0.0, thickness)
         face(self, "bottom", z_down=True)
         self.add_anchor(make_anchor("top", (0.0, 0.0, thickness)))
+        # its two wires come out of one end, near a corner (estimated)
+        lead = make_anchor("lead", (length / 2, width / 2 - 7.6, thickness / 2),
+                           z_axis=(1, 0, 0), x_axis=(0, 1, 0))  # fmt: skip
+        self.add_interface(ConnectorPort(kind="wire-pair", width=4.0, height=2.0),
+                           self.add_anchor(lead))  # fmt: skip
         self.paint("#c8ccd0")
 
 

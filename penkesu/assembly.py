@@ -21,6 +21,7 @@ from .bought import (
     PowerBoost,
     display_module,
 )
+from .cables import wire
 from .chassis import Chassis
 from .covers import MidHingeCover, SideHingeCover
 from .dims import DEFAULT, SCREW_L, SCREW_SIZE, Case
@@ -32,12 +33,18 @@ LEFT_COVER_L = 39.4
 
 
 class Penkesu(Assembly):
-    """The assembled computer at a hinge ``angle`` between FLAT and CLOSED."""
+    """The assembled computer at a hinge ``angle`` between FLAT and CLOSED.
 
-    def __init__(self, angle: float = OPEN, case: Case = DEFAULT, keys: bool = True):
+    ``cables`` adds the wiring with its adapters and the power switch. The cables
+    follow the sockets of the 7.9 inch display, so a case for another display has
+    none."""
+
+    def __init__(self, angle: float = OPEN, case: Case = DEFAULT, keys: bool = True,
+                 cables: bool = True):  # fmt: skip
         self.case = case
         self._lower(keys)
         self._upper(angle)
+        self.harness = wire(self) if cables and case.display == DEFAULT.display else None
 
     def put(self, name, part, own, seat):
         """Add ``part`` with its interface ``own`` on the placed interface ``seat``."""

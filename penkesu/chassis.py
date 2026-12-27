@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from cadbuildr.foundation import CompactPolygon, Extrusion, Part, Sketch, make_anchor, show
-from cadbuildr.foundation.interfaces import Bore
+from cadbuildr.foundation.interfaces import Bore, PlaneFace
 
 from ._geom import (
     along_x,
@@ -41,6 +41,7 @@ BAY_INSET = 3.6  # ledge width around the lower bay
 POWER_BAY = 23.0  # the 22.86 mm wide power board, its USB port at the right wall
 COVER_FOOT_Z = 17.5  # foot of the middle hinge cover, 0.2 above its seat
 PI_TAPE = 0.5  # the legs of the computer's HDMI socket stick out below, estimated
+SWITCH_BEHIND = 0.8  # face of the power switch behind the outside of the wall
 BOSS_R = 3.3  # around a front insert that stands under the board's own hole
 SLOPE = 6.0  # the wall climbs this much, at 45 degrees, to the hinge
 
@@ -126,6 +127,10 @@ class Chassis(Part):
         )
         # power switch, then the charging port in line with the power board's bay
         box(self, px - 4, h + 1, -69.0, -60.0, 3.0, 7.0, cut=True)
+        # glued in with only its lever outside, looking inwards
+        switch = make_anchor("power_switch", (h - SWITCH_BEHIND, -64.5, 5.0),
+                             z_axis=(-1, 0, 0), x_axis=(0, 1, 0))  # fmt: skip
+        self.add_interface(PlaneFace(name="power_switch"), self.add_anchor(switch))
         y = case.keyboard_y - BAY_INSET - POWER_BAY / 2 + 0.1
         box(self, px - 1, h + 1, y - 4.15, y + 4.15, 1.0, 5.3, cut=True)
         holes = case.holes

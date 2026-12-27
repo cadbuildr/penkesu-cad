@@ -28,6 +28,8 @@ Lower (fixed)                      Upper (turns about the hinge axis)
     Battery
     RaspberryPiZero2W
     PowerBoostBoard
+    FrameSlideSwitch
+    HDMIFlexAdapter 3552               HDMIFlexAdapter 3550 (in the display)
 ```
 
 One revolute joint: the `pivot` of the right hinge cartridge in `hinge_right` of
@@ -55,6 +57,9 @@ CADbuildr foundation and stdlib, except `TapeSeat`, which is in
 | `Keycap` | `stem` (`PlaneFace`) | `ChocSwitch` `cap` | pressed on |
 | `Battery` | `bottom` (`PlaneFace`) | `Chassis` `battery` (`TapeSeat`), long side along X | tape |
 | `RaspberryPiZero2W` | `bottom` (`PlaneFace`) | `Chassis` `computer` (`TapeSeat`), sockets toward the hinge | 0.5 mm of tape, which clears the legs of its HDMI socket |
+| `FrameSlideSwitch` | `front` (`PlaneFace`) | `Chassis` `power_switch`, in the opening of the right wall | glue |
+| `HDMIFlexAdapter` 3550 | `plug` (`CablePlugFace`) | `HDMILCD79` `port_J-HDMI` | plugged in |
+| `HDMIFlexAdapter` 3552 | `plug` (`CablePlugFace`) | `RaspberryPiZero2W` `port_J-HDMI` | plugged in |
 | `PowerBoostBoard` | `bottom` (`PlaneFace`) | `Chassis` `power_board` (`TapeSeat`), charging port in the right wall | tape |
 
 Row 0 of the key grid is the front row. The placement of battery, computer and
@@ -109,10 +114,38 @@ the same one. Neither has been printed.
   by its edges.
 - The two front holes in the tray, unless you use `FITTED`.
 
+## Cables
+
+`penkesu/cables.py` wires the computer with a `Harness` from
+`cadbuildr-electronics`. Which pad goes to which follows the wiring table of the
+original. The routes, the wire sizes, the micro-USB plugs and the switch are
+chosen here.
+
+| Cable | From | To | Made of |
+|---|---|---|---|
+| `RIBBON` | display HDMI, adapter 3550 | Raspberry Pi mini HDMI, adapter 3552 | Adafruit 3561, 20 cm |
+| `DISPLAY-POWER` | display `TOUCH` micro-USB | PowerBoost 5V and GND, at its output end | two 28 AWG wires |
+| `COMPUTER-POWER` | Raspberry Pi `PWR IN` micro-USB | PowerBoost 5V and G, in its pad row | two 28 AWG wires |
+| `BATTERY` | battery | PowerBoost Bat and GND | two 26 AWG wires |
+| `SWITCH` | PowerBoost EN and GND | slide switch | two 28 AWG wires |
+
+The ribbon goes up from the display's socket, through the groove of the screen
+case (X -16.2 to 13.8) and into the middle barrel. There it is rolled around the
+display's power wires and runs along the hinge axis. It drops through the chassis
+at X 24.8 to 54.8 under the middle cover and is folded three deep over the
+Raspberry Pi's adapter. On the axis both cables only twist: their length is the
+same at every hinge angle.
+
+- The display's adapter is 1 mm thick and has to stand in front of the glass, so
+  its plug goes 7 mm into the socket. Without the case it could go in further.
+- The model rolls the ribbon into a plain tube. The original wraps it twice.
+- Two wires in one cable are drawn as one round cable.
+
 ## Not in the model
 
 - The diodes on the keyboard board.
-- The cables, their HDMI adapters and the power switch.
+- The keyboard's USB cable. It would go from the Pro Micro to the middle
+  micro-USB socket of the Raspberry Pi; without the Pro Micro it has no other end.
 - The Pro Micro. Its pads on the keyboard board are above the battery. There the
   battery leaves 3.5 mm and the Pro Micro needs 4.4 mm with its USB socket, so it
   does not fit under a 6 mm battery pack. A thinner pack, or a controller on
@@ -132,6 +165,10 @@ component of the display, the Raspberry Pi and the PowerBoost:
   board, and the charging port stands in the middle of its opening;
 - closed, the keycaps end 3.9 mm under the display glass and 1.9 mm under the
   bezel; the switch and cap heights are estimated.
+
+`tests/test_cables.py` checks that every cable ends in a socket or on a pad, that no
+bend is too tight, that the lengths hold at every hinge angle and that the ribbon
+is not longer than the one sold. The cables take part in the overlap check.
 
 `tests/test_fasteners.py` checks every screw: it has an insert under it, its head
 sits on its face, and at least 2.6 mm of its thread is in the insert. With
