@@ -15,13 +15,13 @@ from .bought import (
 )
 from .chassis import Chassis
 from .covers import MidHingeCover, SideHingeCover
-from .dims import DEFAULT, Case, Display, Keyboard
+from .dims import DEFAULT, FITTED, Case, Display, Keyboard, ScrewHoles
 from .screen import ScreenCase, ScreenPanel
 
 __all__ = [
     "Battery", "CLOSED", "Case", "Chassis", "ChocSwitch", "DEFAULT", "Display", "DisplayEnvelope",
-    "FLAT",
+    "FITTED", "FLAT",
     "HingeCartridge", "Keyboard", "KeyboardBoard", "Keycap", "MidHingeCover", "OPEN", "Penkesu",
-    "PiZero2W", "PowerBoost", "ProMicro", "ScreenCase", "ScreenPanel", "SideHingeCover",
-    "display_module",
+    "PiZero2W", "PowerBoost", "ProMicro", "ScreenCase", "ScreenPanel", "ScrewHoles",
+    "SideHingeCover", "display_module",
 ]  # fmt: skip

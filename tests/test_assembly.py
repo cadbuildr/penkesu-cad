@@ -18,6 +18,13 @@ ALLOWED = {("chassis", "screen_case"): 1.25}
 SCREW_BITE = 3.2
 # The knurls of a 3.6 mm insert bite into its 3.5 mm hole.
 INSERT_BITE = 1.7
+# The holes under the middle cover are 1.8 mm deep: a 3 mm insert goes on into plastic.
+COVER_INSERT_BITE = 8.0
+
+
+def open_mates(computer):
+    """What the mate check reports."""
+    return [i for i in computer.check(recursive=False) if i["severity"] != "info"]
 
 
 def owners(assembly):
@@ -27,27 +34,30 @@ def owners(assembly):
         yield from [child.name.value] * len(nested)
 
 
-@lru_cache(maxsize=None)
-def bodies(angle, keys=True):
+def solids(computer):
     """Solids of every part, where the assembly puts it, as (vertices, triangles).
     A board is a list of bodies: the bare board and each component."""
-    computer = p.Penkesu(angle, keys=keys)
     meshes = castiron.compile_meshes(computer)
     names = list(owners(computer))
     assert len(names) == len(meshes)
-    solids = {}
+    found = {}
     for name, d in zip(names, meshes):
         solid = np.reshape(d["vertices"], (-1, 3)), np.reshape(d["triangles"], (-1, 3))
-        solids.setdefault(name, []).append(solid)
+        found.setdefault(name, []).append(solid)
         assert name in BOARDS or name == d["name"]
-    return solids
+    return found
+
+
+@lru_cache(maxsize=None)
+def bodies(angle, keys=True, holes=p.DEFAULT.holes):
+    return solids(p.Penkesu(angle, p.Case(holes=holes), keys))
 
 
 BOARDS = ("computer", "power_board", "display")
 
 
-def box(solids):
-    points = np.vstack([v for v, _ in solids])
+def box(part):
+    points = np.vstack([v for v, _ in part])
     return points.min(axis=0), points.max(axis=0)
 
 
@@ -59,12 +69,12 @@ def overlap(a, b):
     return solid_overlap(a, b)[0]
 
 
-def clashes(solids):
+def clashes(parts):
     found = {}
-    for a, b in combinations(sorted(solids), 2):
-        (lo_a, hi_a), (lo_b, hi_b) = box(solids[a]), box(solids[b])
+    for a, b in combinations(sorted(parts), 2):
+        (lo_a, hi_a), (lo_b, hi_b) = box(parts[a]), box(parts[b])
         if (np.minimum(hi_a, hi_b) - np.maximum(lo_a, lo_b) > 1e-3).all():
-            volume = sum(overlap(x, y) for x in solids[a] for y in solids[b])
+            volume = sum(overlap(x, y) for x in parts[a] for y in parts[b])
             if volume > 1e-3:
                 found[a, b] = round(volume, 2)
     return found
@@ -73,6 +83,8 @@ def clashes(solids):
 def limit(pair):
     if any("screw_" in name for name in pair):
         return SCREW_BITE
+    if any(name.startswith("cover_insert_") for name in pair):
+        return COVER_INSERT_BITE
     if any(name.startswith("insert_") for name in pair):
         return INSERT_BITE
     return ALLOWED.get(pair, 0.05)
@@ -86,27 +98,27 @@ def test_nothing_clashes_while_the_lid_turns(angle):
 
 
 def test_the_clash_check_sees_the_boards():
-    solids = dict(bodies(p.FLAT, keys=False))
-    lifted = [(v + (0.0, 0.0, 6.0), t) for v, t in solids["power_board"]]
-    assert ("keyboard", "power_board") in clashes({**solids, "power_board": lifted})
+    parts = dict(bodies(p.FLAT, keys=False))
+    lifted = [(v + (0.0, 0.0, 6.0), t) for v, t in parts["power_board"]]
+    assert ("keyboard", "power_board") in clashes({**parts, "power_board": lifted})
 
 
 def test_the_closed_lid_clears_the_keys():
-    solids = bodies(p.CLOSED)
-    panel = box(solids["screen_panel"])[0][2]
-    keys = [box(solids[n])[1][2] for n in solids if n.startswith("keycap_")]
+    parts = bodies(p.CLOSED)
+    panel = box(parts["screen_panel"])[0][2]
+    keys = [box(parts[n])[1][2] for n in parts if n.startswith("keycap_")]
     assert len(keys) == 48
     # the panel's rear edge reaches lowest, at the hinge barrel; the bezel itself is higher
-    bezel = box(solids["display"])[0][2]
+    bezel = box(parts["display"])[0][2]
     assert max(keys) < bezel - 1.5
-    assert panel > box(solids["keyboard"])[1][2]
+    assert panel > box(parts["keyboard"])[1][2]
 
 
 def test_boards_sit_on_the_floor_under_the_keyboard():
-    solids = bodies(p.FLAT, keys=False)
-    ceiling = box(solids["keyboard"])[0][2]
+    parts = bodies(p.FLAT, keys=False)
+    ceiling = box(parts["keyboard"])[0][2]
     for name in ("battery", "computer", "power_board"):
-        low, high = box(solids[name])
+        low, high = box(parts[name])
         assert 0.0 <= low[2] + 1e-6 < 0.2
         assert high[2] < ceiling - 1.0
 

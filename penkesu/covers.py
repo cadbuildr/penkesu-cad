@@ -2,20 +2,21 @@
 
 from __future__ import annotations
 
-from cadbuildr.foundation import Part, make_anchor, show
+from cadbuildr.foundation import Part, show
 
-from ._geom import along_x, arc, axis_anchor, pin, screw_anchor
+from ._geom import along_x, arc, axis_anchor, pin
 from .dims import (
     BARREL_R,
     COVER_R,
     DEFAULT,
-    HEAD_D,
     HINGE_R,
     HINGE_Z,
     SCREW_HOLE_D,
+    SCREW_SIZE,
     SPLIT_Z,
     Case,
 )
+from .interfaces import face, screw_hole
 
 O = (0.0, 0.0)
 
@@ -30,7 +31,7 @@ class SideHingeCover(Part):
         ring = [(y, z)] + arc(O, BARREL_R, 0, 180) + [(-y, z), (-yi, z)] + arc(O, COVER_R, 180, 0) + [(yi, z)]  # fmt: skip
         along_x(self, ring, -length / 2, length / 2)
         self.length = length
-        self.add_anchor(make_anchor("seat", (0.0, 0.0, z), z_down=True))
+        face(self, "seat", (0.0, 0.0, z), z_down=True)
         axis_anchor(self, "axis", 0.0, 0.0)
         self.paint("#c9c2b4")
 
@@ -57,10 +58,10 @@ class MidHingeCover(Part):
         for i, (x, y) in enumerate(case.cover_screws):
             x -= (a + b) / 2
             pin(self, (x, y), SCREW_HOLE_D, foot - 1, 1.0, cut=True)
-            pin(self, (x, y), HEAD_D, lip, 6.0, cut=True)
-            screw_anchor(self, f"screw_{i}", (x, y, lip), lip - foot, False, "mid_cover")
+            pin(self, (x, y), case.holes.head_d, lip, 6.0, cut=True)
+            screw_hole(self, f"screw_{i}", (x, y, lip), lip - foot, "screws", SCREW_SIZE)
         axis_anchor(self, "axis", 0.0, 0.0)
-        self.add_anchor(make_anchor("seat", (0.0, 0.0, 0.0)))
+        face(self, "seat", (0.0, 0.0, foot), z_down=True)
         self.paint("#c9c2b4")
 
 

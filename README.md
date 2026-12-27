@@ -26,7 +26,7 @@ uv run pytest
 
 ```python
 from cadbuildr.foundation import show
-from penkesu import CLOSED, Case, Display, Penkesu, ScreenCase
+from penkesu import CLOSED, FITTED, Case, Display, Penkesu, ScreenCase
 
 show(Penkesu())           # the assembled computer, open as in use
 show(Penkesu(CLOSED))     # any hinge angle from 0 (flat) to 180 (closed)
@@ -34,7 +34,15 @@ show(Penkesu(CLOSED))     # any hinge angle from 0 (flat) to 180 (closed)
 # another display: give its outline, lit area and depth
 wide = Case(display=Display(width=230, height=75, active_width=213, active_height=60.4))
 show(ScreenCase(wide))    # Chassis(wide) and ScreenPanel(wide) match it
+
+# holes that take standard M2 screws and inserts, also for the keyboard
+show(Penkesu(case=Case(holes=FITTED)))
 ```
+
+The default case has the original's screw holes. Three things need handwork
+there: the pockets for the screw heads are too narrow for a standard M2 screw,
+the insert holes under the middle hinge cover are too shallow, and the two front
+holes in the tray miss the keyboard board's holes. `FITTED` corrects all three.
 
 The hinge side keeps its size when the case grows. The pads and the plug relief
 behind the display follow the 7.9 inch module's driver board: check them
@@ -64,13 +72,13 @@ The bought parts come from CADbuildr vendor libraries where one exists:
 | Raspberry Pi Zero 2 W | `RaspberryPiZero2W` | `cadbuildr-vendor-raspberrypi` |
 | Adafruit PowerBoost 1000C | `PowerBoostBoard` | `cadbuildr-vendor-adafruit` |
 | Pro Micro | `ProMicro` | `cadbuildr-vendor-sparkfun` |
-| Screws and heat-set inserts | `PanHeadScrew`, `HeatSetInsert` | `cadbuildr-stdlib` |
+| Screws (6, or 8) and heat-set inserts (6, or 8), M2 | `PanHeadScrew`, `HeatSetInsert` | `cadbuildr-stdlib` |
 
 Battery, hinges, keyboard board, switches and keycaps are simple shapes in
 `penkesu/bought.py`.
 [bom/bom.csv](bom/bom.csv) says which sizes are published and which are
 estimated. [docs/assembly.md](docs/assembly.md) lists how the parts are mated,
-what is left out of the assembly and what was checked on it.
+what holds each one, what is left out of the assembly and what was checked on it.
 
 ## Credits and licence
 

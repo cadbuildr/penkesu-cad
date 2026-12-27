@@ -54,11 +54,38 @@ LUG_W = 8.6  # chassis lug the hinge cartridge plugs into
 LUG_BORE = 5.8  # how deep it plugs in
 SPLIT_Z = 23.3  # where the screen case barrels stop and the side covers start
 
+SIDE_GAP = 0.4  # chassis lug to screen case barrel, each side
+HINGE_D = 2 * HINGE_R
+
 # ── Screws: M2 x 6 into M2 heat-set inserts ──────────────────────────────────
 SCREW_SIZE = "M2"
+SCREW_L = 6
 SCREW_HOLE_D = 2.0
-HEAD_D = 3.5
-INSERT_D = 3.5
+
+
+@dataclass(frozen=True)
+class ScrewHoles:
+    """The holes around the screws. The defaults are the original's. They are
+    tight: see ``FITTED`` for holes a standard screw and insert go into."""
+
+    head_d: float = 3.5  # pocket for the screw head
+    insert_d: float = 3.5  # hole for the heat-set insert
+    cover_insert_depth: float = 1.8  # under the middle hinge cover
+    keyboard_insert_depth: float = 3.0  # in the front corners of the tray
+    cover_screw_inset: float = 2.3  # from the ends of the middle hinge cover
+    panel_screw_y: float = 2.2  # rear panel screws, from the rail
+    on_board_holes: bool = False  # put the tray's front inserts under the board's holes
+
+
+FITTED = ScrewHoles(
+    head_d=4.2,  # an ISO 7045 M2 pan head is 4.0 mm wide
+    insert_d=3.2,  # what a 3.6 mm wide M2 insert is melted into
+    cover_insert_depth=4.0,  # a 3 mm insert and room for the melted plastic
+    keyboard_insert_depth=5.0,  # and for the tip of a 6 mm screw
+    cover_screw_inset=2.6,
+    panel_screw_y=2.6,
+    on_board_holes=True,
+)
 
 CORNER_R = 3.6
 EDGE_CHAMFER = 2.0
@@ -69,6 +96,7 @@ POCKET_R = 1.8
 class Case:
     display: Display = field(default_factory=Display)
     keyboard: Keyboard = field(default_factory=Keyboard)
+    holes: ScrewHoles = field(default_factory=ScrewHoles)
 
     # play around the bought parts, both sides together
     display_play: tuple = (0.02, 0.20)
@@ -137,7 +165,7 @@ class Case:
     @property
     def side_barrel(self):
         """Inner end of the screen case barrels; they start at the side walls."""
-        return self.half - 42.8
+        return self.lug[0] + SIDE_GAP
 
     @property
     def lug(self):
@@ -163,19 +191,32 @@ class Case:
     def screen_screws(self):
         """Panel screws, shared by the panel holes and the screen case posts."""
         x = self.half - 6.7
-        return [(sx * x, y) for sx in (-1, 1) for y in (self.rail + 2.2, self.screen_depth - 5.6)]
+        return [(sx * x, y) for sx in (-1, 1) for y in (self.rail + self.holes.panel_screw_y, self.screen_depth - 5.6)]
 
     @property
     def cover_screws(self):
         """Middle hinge cover screws, shared by the cover and the chassis."""
         a, b = self.mid_cover
-        return [(a + 2.3, -8.0), (b - 2.3, -8.0)]
+        d = self.holes.cover_screw_inset
+        return [(a + d, -8.0), (b - d, -8.0)]
 
     @property
     def keyboard_screws(self):
-        """Optional keyboard screws in the front corners of the chassis."""
+        """Optional keyboard screws in the front corners of the chassis. The
+        original's holes miss the board's by about 1 mm each way."""
+        if self.holes.on_board_holes:
+            return self.board_corner_holes
         x = self.pocket[0] / 2 - 1.8
         y = self.keyboard_y - self.pocket[1] + 1.8
+        return [(-x, y), (x, y)]
+
+
+    @property
+    def board_corner_holes(self):
+        """Front corner holes of the keyboard board, with the board centred."""
+        k = self.keyboard
+        x = k.width / 2 - k.hole_inset[0]
+        y = self.keyboard_y - self.pocket[1] / 2 - k.height / 2 + k.hole_inset[1]
         return [(-x, y), (x, y)]
 
 

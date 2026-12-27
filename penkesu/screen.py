@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 
 from cadbuildr.foundation import Circle, Loft, Part, Point, Sketch, make_anchor, show
+from cadbuildr.foundation.interfaces import PivotHole
 
 from ._geom import (
     along_x,
@@ -15,7 +16,6 @@ from ._geom import (
     pin,
     rod,
     rounded,
-    screw_anchor,
     slab,
 )
 from .dims import (
@@ -23,16 +23,17 @@ from .dims import (
     CORNER_R,
     DEFAULT,
     EDGE_CHAMFER,
-    HEAD_D,
+    HINGE_D,
     HINGE_R,
     HINGE_Z,
-    INSERT_D,
     POCKET_R,
     SCREW_HOLE_D,
+    SCREW_SIZE,
     SPLIT_Z,
     TROUGH_R,
     Case,
 )
+from .interfaces import face, insert_pocket, screw_hole
 
 RIM_Z = 29.3
 FLOOR_Z = 2.5
@@ -67,21 +68,22 @@ class ScreenCase(Part):
         cx, cy = case.nest_centre
         self.add_anchor(make_anchor("origin"))
         self.add_anchor(make_anchor("back", (0.0, depth / 2, 0.0), z_down=True))
-        self.add_anchor(make_anchor("display", (cx, cy, PANEL_Z[0])))
+        face(self, "panel_seat", (cx, cy, PANEL_Z[0]))
         axis_anchor(self, "hinge", 0.0, HINGE_Z)
         for name, s in (("hinge_left", -1), ("hinge_right", 1)):
-            axis_anchor(self, name, s * case.side_barrel, HINGE_Z, s)
+            # +Z out of the barrel, towards the chassis lug
+            self.add_interface(PivotHole(d=HINGE_D), axis_anchor(self, name, s * case.side_barrel, HINGE_Z, -s))
         for name, s in (("cover_left", -1), ("cover_right", 1)):
             x = s * (h - wall + case.side_barrel) / 2
-            self.add_anchor(make_anchor(name, (x, 0.0, SPLIT_Z)))
+            face(self, name, (x, 0.0, SPLIT_Z))
         for i, (x, y) in enumerate(case.screen_screws):
-            screw_anchor(self, f"insert_{i}", (x, y, POST_Z), 17.0, True, "panel")
+            insert_pocket(self, f"insert_{i}", (x, y, POST_Z), 17.0, "inserts", SCREW_SIZE)
         self.paint("#c9c2b4")
 
     def _display_supports(self, case):
         for x, y in case.screen_screws:
             pin(self, (x, y), 2 * POST_R, FLOOR_Z - 0.5, POST_Z)
-            pin(self, (x, y), INSERT_D, FLOOR_Z + 0.5, POST_Z + 1, cut=True)
+            pin(self, (x, y), case.holes.insert_d, FLOOR_Z + 0.5, POST_Z + 1, cut=True)
         cx, cy = case.nest_centre
         w, d, t = case.nest[0] / 2, case.nest[1] / 2, case.rib
         z = (FLOOR_Z - 0.5, POST_Z)
@@ -161,10 +163,11 @@ class ScreenPanel(Part):
         box(self, cx - w / 2, cx + w / 2, cy - d / 2, cy + d / 2, z0 - 1, z1 + 1, cut=True)
         for i, (sx, sy) in enumerate(case.screen_screws):
             pin(self, (sx, sy), SCREW_HOLE_D, z0 - 1, z1 + 1, cut=True)
-            pin(self, (sx, sy), HEAD_D, z0 + 1.0, z1 + 1, cut=True)
-            screw_anchor(self, f"screw_{i}", (sx, sy, z0 + 1.0), 1.0, False, "panel")
+            pin(self, (sx, sy), case.holes.head_d, z0 + 1.0, z1 + 1, cut=True)
+            screw_hole(self, f"screw_{i}", (sx, sy, z0 + 1.0), 1.0, "screws", SCREW_SIZE)
         self.add_anchor(make_anchor("origin"))
-        self.add_anchor(make_anchor("display", (cx, cy, z0), z_down=True))
+        face(self, "seat", (cx, cy, z0), z_down=True)
+        face(self, "display", (cx, cy, z0), z_down=True)
         self.paint("#1d1d1f")
 
 

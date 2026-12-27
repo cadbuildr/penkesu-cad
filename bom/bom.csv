@@ -18,6 +18,10 @@ find_number,part_number,description,quantity,unit,make,material,notes
 17,3550,Adafruit DIY HDMI right angle adapter,1,ea,buy,,not modelled
 18,3552,Adafruit DIY HDMI mini adapter,1,ea,buy,,not modelled
 19,3561,Adafruit DIY HDMI ribbon cable 20 cm,1,ea,buy,,not modelled
-20,,Screw M2 x 6,6,ea,buy,steel,PanHeadScrew from cadbuildr-stdlib; 8 with the keyboard screwed down
-21,,Heat-set insert M2,6,ea,buy,brass,HeatSetInsert from cadbuildr-stdlib; 4 in the assembly; the original asks for 6 mm long ones; 8 with the keyboard screwed down
+20,,Screw M2 x 6,6,ea,buy,steel,PanHeadScrew from cadbuildr-stdlib; 4 hold the screen panel and 2 the middle hinge cover; size from the original
+21,,Heat-set insert M2,6,ea,buy,brass,HeatSetInsert from cadbuildr-stdlib; 3 mm long and 3.6 mm wide; the original asks for 6 mm long ones; one for each screw
 22,,Power switch,1,ea,buy,,in the wiring table of the original but not in its parts list; not modelled
+23,,Screw M2 x 6 for the keyboard board,2,ea,buy,steel,PanHeadScrew from cadbuildr-stdlib; optional: only with Case(holes=FITTED)
+24,,Heat-set insert M2 for the keyboard board,2,ea,buy,brass,HeatSetInsert from cadbuildr-stdlib; optional: only with Case(holes=FITTED)
+25,,Double-sided tape,1,ea,buy,,holds battery and Raspberry Pi and power board; chosen here: the original names no fixing; 0.5 mm thick under the Raspberry Pi (estimated)
+26,,Epoxy glue,1,ea,buy,,holds the two hinges in the tray as in the original; also the two side hinge covers (chosen here)

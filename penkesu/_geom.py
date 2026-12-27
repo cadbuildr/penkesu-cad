@@ -13,7 +13,6 @@ from cadbuildr.foundation import (
     Sketch,
     make_anchor,
 )
-from cadbuildr.foundation.interfaces import ScrewHole
 
 QUARTER = math.tan(math.pi / 8)  # bulge of a 90 degree fillet
 
@@ -88,12 +87,6 @@ def chamfered_floor(part, x0, x1, y0, y1, r, z0, chamfer):
         pts = rounded(x0 + c, x1 - c, y0 + c, y1 - c, r - c)
         rings.append(CompactPolygon.from_points(sk, pts))
     part.add_operation(Loft(rings, ruled=True))
-
-
-def screw_anchor(part, name, xyz, depth, thread, group, z_down=False):
-    a = part.add_anchor(make_anchor(name, xyz, z_down=z_down))
-    part.add_interface(ScrewHole(size="M2", depth=depth, thread=thread), a, group=group)
-    return a
 
 
 def axis_anchor(part, name, x, z, outward=1):

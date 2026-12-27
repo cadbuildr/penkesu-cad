@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from cadbuildr.foundation import CompactPolygon, Extrusion, Part, Sketch, make_anchor, show
+from cadbuildr.foundation.interfaces import Bore
 
 from ._geom import (
     along_x,
@@ -13,7 +14,6 @@ from ._geom import (
     pin,
     rod,
     rounded,
-    screw_anchor,
     slab,
 )
 from .dims import (
@@ -21,14 +21,16 @@ from .dims import (
     CORNER_R,
     DEFAULT,
     EDGE_CHAMFER,
+    HINGE_D,
     HINGE_R,
     HINGE_Z,
-    INSERT_D,
     LUG_BORE,
     POCKET_R,
+    SCREW_SIZE,
     TROUGH_R,
     Case,
 )
+from .interfaces import face, insert_pocket, tape_seat
 
 FLOOR = 3.0  # thickness under the tray
 RIM_Z = 17.5  # top of the side and front walls
@@ -37,6 +39,9 @@ SEAT_Z = 17.3  # the middle hinge cover sits here
 SHELL_Z = 20.3  # rim of the barrel under that cover
 BAY_INSET = 3.6  # ledge width around the lower bay
 POWER_BAY = 23.0  # the 22.86 mm wide power board, its USB port at the right wall
+COVER_FOOT_Z = 17.5  # foot of the middle hinge cover, 0.2 above its seat
+PI_TAPE = 0.5  # the legs of the computer's HDMI socket stick out below, estimated
+BOSS_R = 3.3  # around a front insert that stands under the board's own hole
 SLOPE = 6.0  # the wall climbs this much, at 45 degrees, to the hinge
 
 
@@ -75,14 +80,17 @@ class Chassis(Part):
         self.add_anchor(make_anchor("origin"))
         self.add_anchor(make_anchor("bottom", (0.0, -depth / 2, -FLOOR), z_down=True))
         self.add_anchor(make_anchor("tray", (0.0, (by0 + by1) / 2, 0.0)))
-        self.add_anchor(make_anchor("battery", (-bx + 46.0, by0 + 31.0, 0.0)))
-        self.add_anchor(make_anchor("computer", (-bx + 132.0, by0 + 16.0, 0.0)))
-        self.add_anchor(make_anchor("power_board", (px - 18.5, by1 - POWER_BAY / 2, 0.0)))
-        self.add_anchor(make_anchor("keyboard_ledge", (0.0, (front + back) / 2, LEDGE_Z)))
-        self.add_anchor(make_anchor("mid_cover_seat", (sum(case.mid_cover) / 2, 0.0, HINGE_Z)))
+        # taped to the floor. The sockets of the computer look at the hinge, the
+        # charging port at its opening in the right wall
+        shift = 4.0 if case.holes.on_board_holes else 0.0  # clear of the insert boss
+        tape_seat(self, "battery", (-bx + 46.0 + shift, by0 + 31.0, 0.0))
+        tape_seat(self, "computer", (-bx + 132.0, by0 + 16.0, 0.0), PI_TAPE, turned=True)
+        tape_seat(self, "power_board", (px - 18.5, by1 - POWER_BAY / 2, 0.0), turned=True)
+        face(self, "keyboard_ledge", (0.0, (front + back) / 2, LEDGE_Z))
+        face(self, "mid_cover_seat", (sum(case.mid_cover) / 2, 0.0, COVER_FOOT_Z))
         axis_anchor(self, "hinge", 0.0, HINGE_Z)
-        axis_anchor(self, "hinge_left", -lug_out, HINGE_Z, -1)
-        axis_anchor(self, "hinge_right", lug_out, HINGE_Z, 1)
+        for name, s in (("hinge_left", -1), ("hinge_right", 1)):
+            self.add_interface(Bore(d=HINGE_D, fit="glue"), axis_anchor(self, name, s * lug_out, HINGE_Z, s))
         self.paint("#c9c2b4")
 
     def _hinge(self, case, lug_out, lug_in):
@@ -120,12 +128,16 @@ class Chassis(Part):
         box(self, px - 4, h + 1, -69.0, -60.0, 3.0, 7.0, cut=True)
         y = case.keyboard_y - BAY_INSET - POWER_BAY / 2 + 0.1
         box(self, px - 1, h + 1, y - 4.15, y + 4.15, 1.0, 5.3, cut=True)
-        for i, (x, y) in enumerate(case.cover_screws):
-            pin(self, (x, y), INSERT_D, SEAT_Z - 1.8, SEAT_Z + 1, cut=True)
-            screw_anchor(self, f"cover_insert_{i}", (x, y, SEAT_Z), 1.8, True, "mid_cover")
-        for i, (x, y) in enumerate(case.keyboard_screws):
-            pin(self, (x, y), INSERT_D, LEDGE_Z - 3.0, LEDGE_Z + 1, cut=True)
-            screw_anchor(self, f"keyboard_insert_{i}", (x, y, LEDGE_Z), 3.0, True, "keyboard")
+        holes = case.holes
+        for group, spots, z, deep in (
+            ("cover_insert", case.cover_screws, SEAT_Z, holes.cover_insert_depth),
+            ("keyboard_insert", case.keyboard_screws, LEDGE_Z, holes.keyboard_insert_depth),
+        ):
+            for i, (x, y) in enumerate(spots):
+                if group == "keyboard_insert" and holes.on_board_holes:
+                    pin(self, (x, y), 2 * BOSS_R, -0.5, LEDGE_Z)
+                pin(self, (x, y), holes.insert_d, z - deep, z + 1, cut=True)
+                insert_pocket(self, f"{group}_{i}", (x, y, z), deep, group, SCREW_SIZE)
 
 
 if __name__ == "__main__":
