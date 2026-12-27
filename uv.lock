@@ -23,14 +23,14 @@ wheels = [
 
 [[package]]
 name = "cadbuildr-electronics"
-version = "0.7.1"
+version = "0.7.3"
 source = { registry = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" }
 dependencies = [
     { name = "cadbuildr-foundation" },
     { name = "cadbuildr-stdlib" },
 ]
 wheels = [
-    { url = "https://hub.cadbuildr.com/pypi/cadbuildr/cadbuildr-electronics/files/bbccf0a10eb92e07530f7c76e52ce55ed94561bc150fb7317905f6decbb5d276/cadbuildr_electronics-0.7.1-py3-none-any.whl", hash = "sha256:bbccf0a10eb92e07530f7c76e52ce55ed94561bc150fb7317905f6decbb5d276" },
+    { url = "https://hub.cadbuildr.com/pypi/cadbuildr/cadbuildr-electronics/files/b54c75a4aca2cc2f2870a950efec91e6c2d8e92488357a10cd2b7b3de54624f8/cadbuildr_electronics-0.7.3-py3-none-any.whl", hash = "sha256:b54c75a4aca2cc2f2870a950efec91e6c2d8e92488357a10cd2b7b3de54624f8" },
 ]
 
 [[package]]
@@ -67,18 +67,18 @@ wheels = [
 
 [[package]]
 name = "cadbuildr-stdlib"
-version = "0.6.4"
+version = "0.6.5"
 source = { registry = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" }
 dependencies = [
     { name = "cadbuildr-foundation" },
 ]
 wheels = [
-    { url = "https://hub.cadbuildr.com/pypi/cadbuildr/stdlib/files/e8d1f136a9c0dd3ab99b9b20f4a25116a8677a80313ca819abf9d2c9e71bc8a8/cadbuildr_stdlib-0.6.4-py3-none-any.whl", hash = "sha256:e8d1f136a9c0dd3ab99b9b20f4a25116a8677a80313ca819abf9d2c9e71bc8a8" },
+    { url = "https://hub.cadbuildr.com/pypi/cadbuildr/stdlib/files/43937672bb88ef17163b260fbacac2fdd2f516910d8fae10ad2e52b977861f38/cadbuildr_stdlib-0.6.5-py3-none-any.whl", hash = "sha256:43937672bb88ef17163b260fbacac2fdd2f516910d8fae10ad2e52b977861f38" },
 ]
 
 [[package]]
 name = "cadbuildr-vendor-adafruit"
-version = "0.4.0"
+version = "0.5.0"
 source = { registry = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" }
 dependencies = [
     { name = "cadbuildr-electronics" },
@@ -89,7 +89,7 @@ dependencies = [
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 wheels = [
-    { url = "https://hub.cadbuildr.com/pypi/cadbuildr/vendor-adafruit/files/ac280070203fdd612cf3febe770fb1ee0665d7b558fc68cfe5808e46737c4546/cadbuildr_vendor_adafruit-0.4.0-py3-none-any.whl", hash = "sha256:ac280070203fdd612cf3febe770fb1ee0665d7b558fc68cfe5808e46737c4546" },
+    { url = "https://hub.cadbuildr.com/pypi/cadbuildr/vendor-adafruit/files/21859077b958e3815ef249a5a5a200f9bab690a2ef16f92ecc2d893a0716df2d/cadbuildr_vendor_adafruit-0.5.0-py3-none-any.whl", hash = "sha256:21859077b958e3815ef249a5a5a200f9bab690a2ef16f92ecc2d893a0716df2d" },
 ]
 
 [[package]]
@@ -120,7 +120,7 @@ wheels = [
 
 [[package]]
 name = "cadbuildr-vendor-waveshare"
-version = "0.2.0"
+version = "0.2.1"
 source = { registry = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" }
 dependencies = [
     { name = "cadbuildr-electronics" },
@@ -128,7 +128,7 @@ dependencies = [
     { name = "cadbuildr-stdlib" },
 ]
 wheels = [
-    { url = "https://hub.cadbuildr.com/pypi/cadbuildr/vendor-waveshare/files/f051f1027463e762953496425058a4f5018b35d2a02226e22e013ebb59170ce2/cadbuildr_vendor_waveshare-0.2.0-py3-none-any.whl", hash = "sha256:f051f1027463e762953496425058a4f5018b35d2a02226e22e013ebb59170ce2" },
+    { url = "https://hub.cadbuildr.com/pypi/cadbuildr/vendor-waveshare/files/82c67d3a0584f6bbca3b67f10ae516eac4ebdf8579e9e5a8f9902e6578ed1e95/cadbuildr_vendor_waveshare-0.2.1-py3-none-any.whl", hash = "sha256:82c67d3a0584f6bbca3b67f10ae516eac4ebdf8579e9e5a8f9902e6578ed1e95" },
 ]
 
 [[package]]
@@ -672,13 +672,13 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "cadbuildr-electronics", specifier = ">=0.7.1,<0.8", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" },
+    { name = "cadbuildr-electronics", specifier = ">=0.7.3,<0.8", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" },
     { name = "cadbuildr-foundation", specifier = ">=0.4.2,<0.5.0" },
     { name = "cadbuildr-stdlib", specifier = ">=0.6.2,<0.7", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" },
-    { name = "cadbuildr-vendor-adafruit", specifier = ">=0.4.0,<0.5", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" },
+    { name = "cadbuildr-vendor-adafruit", specifier = ">=0.5.0,<0.6", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" },
     { name = "cadbuildr-vendor-raspberrypi", specifier = ">=0.2.0,<0.3", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" },
     { name = "cadbuildr-vendor-sparkfun", specifier = ">=0.2.0,<0.3", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" },
-    { name = "cadbuildr-vendor-waveshare", specifier = ">=0.2.0,<0.3", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" },
+    { name = "cadbuildr-vendor-waveshare", specifier = ">=0.2.1,<0.3", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" },
     { name = "numpy", specifier = ">=2.0" },
 ]
 
