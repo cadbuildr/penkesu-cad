@@ -79,6 +79,10 @@ The bought parts come from CADbuildr vendor libraries where one exists:
 | Pro Micro | `ProMicro` | `cadbuildr-vendor-sparkfun` |
 | Screws (6, or 8) and heat-set inserts (6, or 8), M2 | `PanHeadScrew`, `HeatSetInsert` | `cadbuildr-stdlib` |
 
+The Pro Micro, the keyboard's controller, is in the parts list but not in the
+assembled model: it does not fit in the space the drawings leave for it, so its
+USB cable is left out too.
+
 Battery, hinges, keyboard board, switches and keycaps are simple shapes in
 `penkesu/bought.py`.
 [bom/bom.csv](bom/bom.csv) says which sizes are published and which are
