@@ -1,8 +1,8 @@
 // Opens and closes the lid about the hinge axis of the CAD model, and lifts the parts out.
 // Units: cm and degrees. 0 is open flat, 180 is closed.
 const L = window.landmark, calm = matchMedia('(prefers-reduced-motion: reduce)'), D = Math.PI / 180, HINGE = 2.35;
-const now = { angle: 60, apart: 0 }; let from = { ...now }, to = { ...now }, t0 = 0, span = 1, running = false, wide = false, n = 0;
-const lidParts = { lid: 0, panel: 4, display: 2, w_lid: 0, w_panel: 4, w_display: 2 }, low = { board: 3, caps: 5, middle: 2.5, chassis: 0, inside: 1, w_chassis: 0 };
+const now = { angle: 60, apart: 0 }; let from = { ...now }, to = { ...now }, t0 = 0, span = 1, running = false, wide = false, wired = false, n = 0;
+const lidParts = { lid: 0, lid_inserts: 3.4, panel: 5, panel_screws: 7, display: 2, lid_cables: 1, w_lid: 0, w_panel: 4, w_display: 2 }, low = { board: 2.4, caps: 3.8, middle: 6.6, screws: 8.4, inserts: 5.4, chassis: 0, inside: 1, cables: 1, w_chassis: 0 };
 const slider = document.getElementById('lid'), shown = document.getElementById('lid-deg');
 
 // turn by `deg` about the hinge (a line along X), after a lift of `z` in the part's own frame
@@ -28,9 +28,12 @@ const run = () => { if (!running) { running = true; requestAnimationFrame(frame)
 function aim(goal, ms = 1300) { from = { ...now }; to = { ...to, ...goal }; t0 = performance.now(); span = ms; run(); }
 
 // swap the case for the one that fits a wider display, and back; checked layers stay checked
-const pairs = [['chassis middle', 'w_chassis'], ['lid', 'w_lid'], ['panel', 'w_panel'], ['display', 'w_display']];
+const pairs = [['chassis middle screws inserts', 'w_chassis'], ['lid lid_inserts', 'w_lid'], ['panel panel_screws', 'w_panel'], ['display', 'w_display']];
 function size(w) {
   if (w === wide) return; wide = w;
+  // the cables follow the sockets of the original display: none in the wide case
+  const wires = document.querySelector('[data-layer~="cables"]');
+  if (wires) { if (w) { wired = wires.checked; wires.checked = false; } else if (wired) wires.checked = true; wires.disabled = w; wires.dispatchEvent(new Event('change')); }
   document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.size === 'wide') === w)));
   for (const [a, b] of pairs) {
     const old = w ? a : b, next = w ? b : a, box = document.querySelector(`[data-layer="${old}"]`); if (!box) continue;
