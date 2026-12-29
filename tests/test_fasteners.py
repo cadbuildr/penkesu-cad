@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from cadbuildr.stdlib.fasteners.inserts.heat_set_insert_part import HeatSetInsert
 from cadbuildr.stdlib.fasteners.screws_and_bolts.pan_head_screws_part import PanHeadScrew
-from test_assembly import bodies, box, clashes, open_mates
+from test_assembly import bodies, box, built, clashes, open_mates
 
 import penkesu as p
 
@@ -99,16 +99,18 @@ def test_fitted_holes_take_the_screws():
         depth = getattr(h, f"{insert}_depth")
         assert depth > INSERT_L
         assert box(parts[f"{screw}_0"])[0][2] > tops[insert] - depth  # does not bottom out
-    # screws touch nothing but their inserts; inserts bite only into their own part
-    for pair, volume in clashes(parts).items():
-        if any("screw_" in n for n in pair):
-            assert volume <= 0.05, (pair, volume)
+    # screws touch nothing but the brass threads; inserts bite only where their knurl does
+    assert clashes(built(p.FLAT, False, h)) == {}
 
 
 def test_a_shifted_screw_is_seen():
-    parts = dict(bodies(p.FLAT, False, FITTED))
-    parts["cover_screw_0"] = [(v + (0.6, 0.0, 0.0), t) for v, t in parts["cover_screw_0"]]
-    assert any("cover_screw_0" in pair and v > 0.05 for pair, v in clashes(parts).items())
+    low, high = box(bodies(p.FLAT, False, FITTED)["cover_screw_0"])
+    computer = p.Penkesu(p.FLAT, p.Case(holes=FITTED), keys=False)
+    stray = PanHeadScrew("M2", 6, with_thread=False)
+    stray.name.value = "stray"
+    x, y = (low + high)[:2] / 2
+    computer.add_component(stray, at=(float(x) + 0.6, float(y), float(low[2])))
+    assert ("mid_cover", "stray") in clashes(computer)
 
 
 def test_front_inserts_follow_the_board():

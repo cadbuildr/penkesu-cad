@@ -1,25 +1,27 @@
 """The assembly: everything lands where it should, and the lid turns freely."""
 
+import re
 from functools import lru_cache
-from itertools import combinations
 
 import castiron
 import numpy as np
 import pytest
-from cadbuildr.foundation.interference import solid_overlap
 
 import penkesu as p
 
-# mm3 of plastic two parts may share. The end discs of the screen case graze the
-# chassis as the lid closes, 0.6 each side.
-ALLOWED = {("chassis", "screen_case"): 1.25}
-# An M2 pan head is 4.0 mm wide in a 3.5 mm pocket, and a 6 mm screw reaches
-# 1.2 mm past the insert holes under the middle cover.
-SCREW_BITE = 3.2
-# The knurls of a 3.6 mm insert bite into its 3.5 mm hole.
-INSERT_BITE = 1.7
-# The holes under the middle cover are 1.8 mm deep: a 3 mm insert goes on into plastic.
-COVER_INSERT_BITE = 8.0
+# mm3 two parts may share by accident of drawing. The end discs of the screen case
+# graze the chassis as the lid closes, 0.6 each side.
+TOUCH = 0.05
+GRAZE = {("chassis", "screen_case"): 1.25}
+# The original's holes are tight: an M2 pan head is 4.0 mm wide in a 3.5 mm pocket, a
+# 6 mm screw reaches 1.2 mm past the insert holes under the middle cover, and those
+# holes are 1.8 mm deep for a 3 mm insert. ``FITTED`` holes have none of this.
+TIGHT = {
+    ("panel_screw", "screen_panel"),
+    ("cover_screw", "mid_cover"),
+    ("chassis", "cover_screw"),
+    ("chassis", "cover_insert"),
+}
 
 
 def open_mates(computer):
@@ -67,46 +69,47 @@ def box(part):
     return points.min(axis=0), points.max(axis=0)
 
 
-def overlap(a, b):
-    """Volume two solids share, 0 when their boxes are apart."""
-    (lo_a, hi_a), (lo_b, hi_b) = box([a]), box([b])
-    if (np.minimum(hi_a, hi_b) - np.maximum(lo_a, lo_b) <= 1e-3).any():
-        return 0.0
-    return solid_overlap(a, b)[0]
+@lru_cache(maxsize=None)
+def built(angle, keys=True, holes=p.DEFAULT.holes):
+    return p.Penkesu(angle, p.Case(holes=holes), keys)
 
 
-def clashes(parts):
+def owner(path):
+    """The part, board or cable of the computer a body belongs to."""
+    top, *rest = path.split("/")
+    return "cable " + rest[0].split(", ")[-1] if top == "cables" else top
+
+
+def clashes(computer):
+    """mm3 each two parts share where no thread, insert or press fit explains it, and
+    every fastener that does not hold (``None``). A cable's own wires, solder and
+    shrink tube run into each other: only what it does to other parts counts."""
+    cables = [(run, run) for run in computer.cables.components]
     found = {}
-    for a, b in combinations(sorted(parts), 2):
-        (lo_a, hi_a), (lo_b, hi_b) = box(parts[a]), box(parts[b])
-        if (np.minimum(hi_a, hi_b) - np.maximum(lo_a, lo_b) > 1e-3).all():
-            volume = sum(overlap(x, y) for x in parts[a] for y in parts[b])
-            if volume > 1e-3:
-                found[a, b] = round(volume, 2)
-    return found
+    for i in computer.check_interference(exact=True, allow=cables, engagement=True):
+        assert i.status in ("overlap", "engagement"), i
+        pair = tuple(sorted((owner(i.path_a), owner(i.path_b))))
+        found[pair] = None if i.volume is None else (found.get(pair) or 0.0) + i.volume
+    return {
+        pair: volume for pair, volume in found.items()
+        if volume is None or volume > GRAZE.get(pair, TOUCH)
+    }  # fmt: skip
 
 
-def limit(pair):
-    if any("screw_" in name for name in pair):
-        return SCREW_BITE
-    if any(name.startswith("cover_insert_") for name in pair):
-        return COVER_INSERT_BITE
-    if any(name.startswith("insert_") for name in pair):
-        return INSERT_BITE
-    return ALLOWED.get(pair, 0.05)
+def kinds(found):
+    return {tuple(sorted(re.sub(r"_\d+$", "", name) for name in pair)) for pair in found}
 
 
 @pytest.mark.parametrize("angle", [p.FLAT, 45.0, 90.0, 120.0, 135.0, 150.0, 165.0, p.CLOSED])
 def test_nothing_clashes_while_the_lid_turns(angle):
-    found = clashes(bodies(angle, keys=angle in (p.FLAT, p.CLOSED)))
-    for pair, volume in found.items():
-        assert volume <= limit(pair), (pair, volume)
+    assert kinds(clashes(built(angle, keys=angle in (p.FLAT, p.CLOSED)))) == TIGHT
 
 
 def test_the_clash_check_sees_the_boards():
-    parts = dict(bodies(p.FLAT, keys=False))
-    lifted = [(v + (0.0, 0.0, 6.0), t) for v, t in parts["power_board"]]
-    assert ("keyboard", "power_board") in clashes({**parts, "power_board": lifted})
+    computer = p.Penkesu(p.FLAT, keys=False)
+    low, _ = box(bodies(p.FLAT, keys=False)["keyboard"])
+    computer.add_component(p.PowerBoost(), at=(0.0, float(low[1]) + 20.0, float(low[2])))
+    assert any("keyboard" in pair for pair in set(clashes(computer)) - set(clashes(built(p.FLAT, False))))
 
 
 def test_the_closed_lid_clears_the_keys():

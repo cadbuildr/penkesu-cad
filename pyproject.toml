@@ -21,7 +21,11 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8", "cadbuildr-castiron", "manifold3d", "scipy", "trimesh"]
+dev = [
+    "pytest>=8", "cadbuildr-castiron", "manifold3d", "scipy", "trimesh",
+    # the clash test: threads and inserts declare where they share volume
+    "cadbuildr-foundation>=0.4.5", "cadbuildr-stdlib>=0.6.7",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["penkesu"]
